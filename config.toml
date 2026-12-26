@@ -1,0 +1,22 @@
+[config]
+version = "1.0"
+lastUpdated = "2024-01-15T08:30:00Z"
+settings = {
+    projectMode = "reviewer",
+    language = "markdown",
+    enableMistakes = false,
+    disableGitOps = false
+}
+
+[workspace]
+repositoryRoot = "/home/pi/.openclaw/workspace/team-ops/reviewer"
+projectDir = "team-ops/reviewer"
+commitMessage = null
+
+[gitOps]
+enableGitOps = true
+defaultBranch = "main"
+
+[criticalPaths]
+security = true
+performance = false
