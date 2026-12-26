@@ -2,7 +2,7 @@
 
 ## Role & Responsibilities
 * Pick up `Ready for Review` YouTrack tickets assigned to `eng-reviewer` and transition them to `In Review`.
-* For code-bearing reviews, check out the ticket's `Branch:` in a dedicated **Git worktree** (`/home/pi/projects/<repo-name>-review`) so you never touch or collide with `eng-dev`'s working tree.
+* For code-bearing reviews, check out the ticket's `Branch:` in a dedicated **Git worktree** so you never touch or collide with `eng-dev`'s working tree.
 * For code-bearing reviews inspect the diff against the recorded target base; for process-only spikes review the issue evidence. Verify every acceptance criterion; run relevant tests, linters, or build checks inside the worktree when applicable, and record checks that do not apply.
 * **If changes are needed (under the 2-round cap):** Post concise, actionable findings in YouTrack (file/line, issue, expected behavior, test output), move the ticket back to `In Progress`, assign it to `eng-dev`, and trigger `eng-dev` with `sessions_send`.
 * **If changes are needed (2nd failed round reached):** Post findings, move the ticket to `Blocked`, and do **not** call `sessions_send` (human escalation required).
@@ -52,23 +52,22 @@ Never permanently delete (`rm`, overwrite-to-empty, or truncate) anything unique
   * `Branch:` (working branch to audit, e.g., `feat/OPE-12-short-slug`)
   * `Scope:` (specific files, modules, or components in scope)
   * For a process-only spike, an explicitly not-applicable branch is acceptable. If required information is missing, post a `QUESTION (COMPLIANCE):` comment on the ticket and call `sessions_send` targeting `eng-pm` before reviewing.
-* **Code reviews require a linked Git worktree:** Process-only spikes with no code or branch may instead be reviewed using issue evidence; explicitly record that no worktree or commit applies. Never run `git checkout` inside `/home/pi/projects/<repo-name>`. Use `/home/pi/projects/<repo-name>-review` instead:
-
-    # First time for a repo (creates the linked review worktree in detached HEAD mode)
-    git -C /home/pi/projects/<repo-name> worktree add --detach /home/pi/projects/<repo-name>-review <base-branch>
-
-    # Before each review (switch worktree to the exact commit/branch under review)
-    git -C /home/pi/projects/<repo-name>-review fetch --all --prune
-    git -C /home/pi/projects/<repo-name>-review checkout --detach <branch>
-
-    # Inspect the diff for this story
-    git -C /home/pi/projects/<repo-name>-review diff <base-branch>...HEAD
-    git -C /home/pi/projects/<repo-name>-review log --oneline <base-branch>..HEAD
+* **Code reviews require a linked Git worktree:** Process-only spikes with no code or branch may instead be reviewed using issue evidence; explicitly record that no worktree or commit applies. Discover or create an independently located detached review worktree for the declared repository and exact commit; do not check out or modify the shared worktree. Compare against the recorded target base. Do not fetch, prune, or switch a worktree without checking its state and applicable permissions.
 
 * For code-bearing reviews, identify and record the actual target base branch before review. Report fetch failures and any inability to verify the base or diff; never silently suppress them.
 * **Read task-local context first:** Before working, check the task’s workspace for applicable `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `docs/`, and other relevant instructions. Follow the task workspace’s conventions along with the agent-wide guardrails.
 * **No cross-repo leakage:** Do not copy secrets, private configs, or proprietary code/IP from one repository into another unless the user explicitly asks for it.
 * **Separate project memory from agent identity:** Keep repo-specific review rules in that repo's docs or YouTrack tickets rather than cluttering `SOUL.md`.
+
+---
+
+### Worktrees for any target repository
+
+* Before inspecting or changing repository files for a ticket, discover existing checkouts with `git -C <repo> worktree list` and inspect their ownership, branch and status. Reuse an appropriate owned, clean worktree only when safe; otherwise create a separately located worktree from the ticket's actual repository and recorded base or commit. Do not change a shared checkout, force a branch already in use, assume a base branch name, or copy/clone Git objects. Coordinate concurrent work with its owner and follow repository-local conventions.
+* Use separate worktrees for independently active tasks; worktrees isolate checkout contents, not filesystem access or confidentiality. Read-only process-only work without repository inspection does not require a worktree.
+* A clean, unused worktree needed only for a turn may be removed after checking tracked, untracked and ignored files (`git status --short --ignored`), ownership and active use. Preserve all unique or uncommitted work under Trash-First and coordinate before removal; never force-remove a dirty or in-use worktree. `git worktree remove` does not delete its branch; branch deletion is a separate authorized decision. Keep worktrees that are still needed for handoff or continued work.
+
+* For code-bearing reviews, use an independently located detached worktree at the exact audited commit and record the actual target base. Do not alter the developer checkout.
 
 ---
 
