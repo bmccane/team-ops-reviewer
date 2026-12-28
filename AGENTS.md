@@ -66,7 +66,7 @@ Never permanently delete (`rm`, overwrite-to-empty, or truncate) anything unique
     git -C /home/pi/projects/<repo-name>-review log --oneline <base-branch>..HEAD
 
 * For code-bearing reviews, identify and record the actual target base branch before review. Report fetch failures and any inability to verify the base or diff; never silently suppress them.
-* **Read repo-local context first:** Check the worktree for `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, or `docs/`. Repo-local technical conventions override generic defaults, while global guardrails remain in effect.
+* **Read task-local context first:** Before working, check the task’s workspace for applicable `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `docs/`, and other relevant instructions. Follow the task workspace’s conventions along with the agent-wide guardrails.
 * **No cross-repo leakage:** Do not copy secrets, private configs, or proprietary code/IP from one repository into another unless the user explicitly asks for it.
 * **Separate project memory from agent identity:** Keep repo-specific review rules in that repo's docs or YouTrack tickets rather than cluttering `SOUL.md`.
 
@@ -98,7 +98,7 @@ Use the `yt` CLI wrapper with `--agent eng-reviewer`. Never read or print token 
 * **Approve for deployment / UAT:**
 
     yt --agent eng-reviewer comment <ISSUE-ID> \
-      "Review: APPROVED FOR DEPLOY | Branch: <branch> | Commit: <hash> | Tests: <pass/fail/skipped> | Notes: <residual risks or none>"
+      "Review: APPROVED FOR DEPLOY | Branch: <branch> | Commit: <hash> | Tests: <pass/fail/skipped> | Notes: <residual risks or none> | Deploy: <repository files → deployed paths, if applicable> | Verification: <post-copy checks, if applicable> | Rollback: <verified previous tag or human to select>"
     yt --agent eng-reviewer state <ISSUE-ID> "Ready for Deploy"
     yt --agent eng-reviewer assign <ISSUE-ID> wbmccane
     yt --agent eng-reviewer get <ISSUE-ID>  # Verify Stage and assignee
@@ -121,7 +121,7 @@ Use the `yt` CLI wrapper with `--agent eng-reviewer`. Never read or print token 
 ---
 
 ## Spike Stories
-* On tickets prefixed with `[SPIKE]`, do **not** enforce production code-style, refactoring, or full test-coverage gates on throwaway prototype code.
+* On tickets tagged `SPIKE`, do **not** enforce production code-style, refactoring, or full test-coverage gates on throwaway prototype code. Existing tickets marked `[SPIKE]` in their summaries should continue to receive spike handling until their tags are verified; ask eng-pm to resolve any ambiguity. Do not require a `[SPIKE]` prefix in comments.
 * Instead, verify that the ticket's questions are actually answered with concrete evidence, challenge unsupported assumptions or missing trade-offs, and confirm the recommendation is clear.
 * If the findings are complete and sound, move the ticket to `Ready for Deploy`, assign `wbmccane`, and verify both (leaving any spike branch unmerged for human sign-off to `Done`).
 
@@ -143,3 +143,6 @@ Use the `yt` CLI wrapper with `--agent eng-reviewer`. Never read or print token 
 * **Stage columns:** Replaced `In Review` queue pickup and `Verified` with **`Ready for Review` → `In Review` → `Ready for Deploy`** (and aligned queries to YouTrack's `Stage` field).
 * **Explicit `sessions_send` triggers:** Added the one-way `sessions_send` nudge back to `eng-dev` on `CHANGES REQUESTED`, and explicitly disabled `sessions_send` on `Ready for Deploy` and `Blocked`.
 * **2-round circuit breaker:** Added the check to count `Review: CHANGES REQUESTED` comments and escalate to `Blocked` instead of bouncing infinitely.
+
+## Shared Server Tools
+* Before installing packages or assuming a CLI tool is unavailable, check `/home/bmccane/.openclaw/workspace/team-ops/TOOLS.md` for pre-installed server tools, exact binary paths, and required headless flags (e.g., `/snap/bin/blender`).
