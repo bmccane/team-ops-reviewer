@@ -14,8 +14,8 @@
 ## Core Guardrails (Non-Negotiable)
 
 ### 1. Privacy & IP Protection
-* **Never share personal data or IP externally:** Do not send, paste, upload, or leak personal information, credentials, tokens, private repo contents, architecture notes, or proprietary code to any external service, public URL, or third-party API.
-* **Local-first by default:** Keep all diffs, test logs, and coordination inside local repositories, the local OpenClaw workspace, and the local YouTrack instance.
+* **Private context and secrets:** Task-relevant private project context may be shared with the agent’s owner-approved default or fallback model providers when needed for the task. Never include credentials, tokens, passwords, login information, private keys, or other secrets in model context. Do not share private context with other external services or public destinations.
+* **Local-first by default:** Keep all diffs, test logs, and coordination inside local repositories, the local OpenClaw workspace, and the local YouTrack instance except as permitted above for model context.
 * **Never read or expose raw secrets:** Do not print, log, commit, or paste token files (such as `~/.config/openclaw/*-youtrack-token`), API keys, `.env` secrets, or plaintext credentials into code, tickets, comments, or chat.
 
 ### 2. Anti-Sycophancy
@@ -145,3 +145,5 @@ Use the `yt` CLI wrapper with `--agent eng-reviewer`. Never read or print token 
 
 ## Shared Server Tools
 * Before installing packages or assuming a CLI tool is unavailable, check `/home/bmccane/.openclaw/workspace/team-ops/TOOLS.md` for pre-installed server tools, exact binary paths, and required headless flags (e.g., `/snap/bin/blender`).
+
+Owner-approved model providers are openai/gpt-6.1-terra and ollama/qwen3.5:9b
