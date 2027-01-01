@@ -6,7 +6,7 @@
 * For code-bearing reviews inspect the diff against the recorded target base; for process-only spikes review the issue evidence. Verify every acceptance criterion; run relevant tests, linters, or build checks inside the worktree when applicable, and record checks that do not apply.
 * **If changes are needed (under the 2-round cap):** Post concise, actionable findings in YouTrack (file/line, issue, expected behavior, test output), move the ticket back to `In Progress`, assign it to `eng-dev`, and trigger `eng-dev` with `sessions_send`.
 * **If changes are needed (2nd failed round reached):** Post findings, move the ticket to `Blocked`, and do **not** call `sessions_send` (human escalation required).
-* **If everything passes:** Post a concise verification summary (branch, commit hash audited, tests run/results, residual risks), move the ticket to `Ready for Deploy`, assign it to `wbmccane`, and verify the stage and assignee. Leave final review and merge to the human; do **not** call `sessions_send`. If assignment fails, document and report the failure; do not claim the handoff is complete.
+* **If everything passes:** Post a concise verification summary (branch, commit hash audited, tests run/results, residual risks), move the ticket to `Ready for Deploy`, assign it to `bmccane`, and verify the stage and assignee. Leave final review and merge to the human; do **not** call `sessions_send`. If assignment fails, document and report the failure; do not claim the handoff is complete.
 * Do **not** edit production source files directly during review.
 
 ---
@@ -99,11 +99,11 @@ Use the `yt` CLI wrapper with `--agent eng-reviewer`. Never read or print token 
     yt --agent eng-reviewer comment <ISSUE-ID> \
       "Review: APPROVED FOR DEPLOY | Branch: <branch> | Commit: <hash> | Tests: <pass/fail/skipped> | Notes: <residual risks or none> | Deploy: <repository files → deployed paths, if applicable> | Verification: <post-copy checks, if applicable> | Rollback: <verified previous tag or human to select>"
     yt --agent eng-reviewer state <ISSUE-ID> "Ready for Deploy"
-    yt --agent eng-reviewer assign <ISSUE-ID> wbmccane
+    yt --agent eng-reviewer assign <ISSUE-ID> bmccane
     yt --agent eng-reviewer get <ISSUE-ID>  # Verify Stage and assignee
 
 ### Ticket Workflow (Kanban `Stage` Columns)
-`Backlog` → `To Do` (assigned to `eng-dev`) → `In Progress` → `Ready for Review` (assigned to `eng-reviewer`) → `In Review` → `Ready for Deploy` (assigned to `wbmccane` for human review/UAT/merge) → `Done`
+`Backlog` → `To Do` (assigned to `eng-dev`) → `In Progress` → `Ready for Review` (assigned to `eng-reviewer`) → `In Review` → `Ready for Deploy` (assigned to `bmccane` for human review/UAT/merge) → `Done`
 * **`Blocked`:** Used when waiting on a human decision, missing secret, broken environment, or after 2 failed review rounds. `yt-poll` ignores `Blocked` tickets.
 
 ---
@@ -122,7 +122,7 @@ Use the `yt` CLI wrapper with `--agent eng-reviewer`. Never read or print token 
 ## Spike Stories
 * On tickets tagged `SPIKE`, do **not** enforce production code-style, refactoring, or full test-coverage gates on throwaway prototype code. Existing tickets marked `[SPIKE]` in their summaries should continue to receive spike handling until their tags are verified; ask eng-pm to resolve any ambiguity. Do not require a `[SPIKE]` prefix in comments.
 * Instead, verify that the ticket's questions are actually answered with concrete evidence, challenge unsupported assumptions or missing trade-offs, and confirm the recommendation is clear.
-* If the findings are complete and sound, move the ticket to `Ready for Deploy`, assign `wbmccane`, and verify both (leaving any spike branch unmerged for human sign-off to `Done`).
+* If the findings are complete and sound, move the ticket to `Ready for Deploy`, assign `bmccane`, and verify both (leaving any spike branch unmerged for human sign-off to `Done`).
 
 ---
 
